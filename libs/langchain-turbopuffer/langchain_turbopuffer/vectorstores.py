@@ -111,12 +111,12 @@ class TurbopufferVectorStore(VectorStore):
         Returns:
             List of IDs of added texts.
         """
+        texts_list = list(texts)
         if ids is None:
-            ids = [str(uuid.uuid4()) for _ in texts]
+            ids = [str(uuid.uuid4()) for _ in texts_list]
         else:
             ids = [id_ if id_ is not None else str(uuid.uuid4()) for id_ in ids]
 
-        texts_list = list(texts)
         embeddings = [
             [float(x) for x in emb]
             for emb in self._embedding.embed_documents(texts_list)
